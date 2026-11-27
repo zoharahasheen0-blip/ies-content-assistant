@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IES Event Content Assistant</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 620px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+    h1 { color: #1a4fd6; margin-bottom: 6px; }
+    label { display: block; font-weight: bold; margin-top: 16px; }
+    input, select, textarea, button { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; }
+    button { background: #1a4fd6; color: #fff; border: none; font-weight: bold; cursor: pointer; margin-top: 22px; }
+    button:disabled { background: #8aa4e8; cursor: not-allowed; }
+    .status { margin-top: 16px; padding: 12px; border-radius: 6px; background: #f4f7ff; display: none; }
+    .error { background: #ffeaea; color: #900; }
+  </style>
+</head>
+<body>
+  <h1>IES Event Content Assistant</h1>
+  <p>Upload up to 10 event photos or short videos. The AI will analyse them and download a content plan.</p>
+
+  <form id="uploadForm">
+    <label for="files">Upload photos and videos *</label>
+    <input id="files" name="files" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.heic,.mp4,.mov,.m4v,.webm" />
+
+    <label for="eventName">Event name (optional)</label>
+    <input id="eventName" name="Event name (optional)" type="text" placeholder="e.g. Freshers Welcome Night" />
+
+    <label for="platform">Platform</label>
+    <select id="platform" name="Platform">
+      <option value="TikTok">TikTok</option>
+      <option value="Instagram Reels">Instagram Reels</option>
+      <option value="YouTube Shorts">YouTube Shorts</option>
+    </select>
+
+    <label for="notes">Extra notes (optional)</label>
+    <textarea id="notes" name="Extra notes (optional)" rows="3" placeholder="Who was there, key takeaway, or anything to avoid"></textarea>
+
+    <button id="submitBtn" type="submit">Generate Content Plan</button>
+  </form>
+
+  <div id="status" class="status"></div>
+
+  <script>
+    // Paste your active n8n Production Webhook URL here:
+    const WEBHOOK_URL = "YOUR_N8N_PRODUCTION_WEBHOOK_URL";
+
+    const form = document.getElementById("uploadForm");
+    const statusBox = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusBox.className = "status";
+      statusBox.style.display = "block";
+      statusBox.textContent = "Uploading and analysing media... Videos can take 1-2 minutes. Keep this tab open.";
+      submitBtn.disabled = true;
+
+      try {
+        const formData = new FormData();
+        const files = document.getElementById("files").files;
+        for (let i = 0; i < files.length; i++) {
+          formData.append("file_" + i, files[i]);
+        }
+        formData.append("Event name (optional)", document.getElementById("eventName").value);
+        formData.append("Platform", document.getElementById("platform").value);
+        formData.append("Extra notes (optional)", document.getElementById("notes").value);
+
+        const res = await fetch(WEBHOOK_URL, { method: "POST", body: formData });
+        if (!res.ok) throw new Error("Server returned " + res.status);
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ies-content-plan.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        statusBox.textContent = "Done! Your content plan has downloaded (check your Downloads folder).";
+      } catch (err) {
+        statusBox.className = "status error";
+        statusBox.textContent = "Something went wrong: " + err.message + ". Check file sizes or ask the workflow owner.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
