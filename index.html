@@ -19,6 +19,7 @@
       --muted: #989eb3;
       --accent: #7b6cff;
       --accent-soft: rgba(123, 108, 255, 0.14);
+      --accent-dot: #7b6cff;
       --success-bg: rgba(34, 197, 94, 0.1);
       --success-border: rgba(34, 197, 94, 0.35);
       --success-text: #86efac;
@@ -40,6 +41,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Top Navigation Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -64,4 +66,556 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       font-size: 20px;
-      letter-spacing: -
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 28px 84px;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8f82ff;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .subnote {
+      font-size: 14px;
+      color: #7c8299;
+      margin: 0;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* Form Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { gap: 16px; font-size: 13px; }
+      .panel { padding: 20px; }
+    }
+
+    .field {
+      margin-top: 20px;
+    }
+
+    .grid-2 .field {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px rgba(123, 108, 255, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* File Dropzone */
+    .dropzone {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 24px 18px;
+      text-align: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(123, 108, 255, 0.06);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .file-list {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .file-chip {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    /* Pill Tags Section ("What This Pipeline Covers") */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #d6dae6;
+      border: 1px solid var(--border);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: #a89eff;
+      border-color: rgba(123, 108, 255, 0.35);
+    }
+
+    /* Submit Button */
+    .btn {
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(123, 108, 255, 0.5);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #6b5bf5;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Status Box */
+    .status {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .status.ok {
+      display: block;
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status.err {
+      display: block;
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status.loading {
+      display: block;
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: #dcd8ff;
+    }
+
+    /* Rules / Handoff Cards */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">HZ<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#upload-section">Generator</a>
+        <a href="#pipeline-section">Pipeline</a>
+        <a href="#handoff-section">Intern Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">IES SOCIAL MEDIA WORKFLOW</div>
+      <h1>Event Content Assistant</h1>
+      <p class="lead">
+        Drop raw event photos and short videos to generate a structured short-form plan with hooks, beat sheets, footage verdicts, and captions.
+      </p>
+      <p class="subnote">
+        Built for quick handoff — no n8n knowledge needed. <strong>Human review stays in the loop</strong> before anything goes live.
+      </p>
+    </section>
+
+    <section id="upload-section">
+      <form id="uploadForm" class="panel">
+        <div class="field" style="margin-top: 0;">
+          <label for="files">Upload photos and videos *</label>
+          <div id="dropzone" class="dropzone">
+            <input
+              id="files"
+              name="files"
+              type="file"
+              multiple
+              required
+              accept=".jpg,.jpeg,.png,.webp,.heic,.mp4,.mov,.m4v,.webm"
+            />
+            <p class="dropzone-title">Click to choose files or drag and drop here</p>
+            <p class="dropzone-sub">Up to 10 files · JPG, PNG, WEBP, HEIC, MP4, MOV, M4V, WEBM</p>
+          </div>
+          <div id="fileList" class="file-list" aria-live="polite"></div>
+        </div>
+
+        <div class="field grid-2">
+          <div>
+            <label for="eventName">Event name (optional)</label>
+            <input id="eventName" name="Event name (optional)" type="text" placeholder="e.g. Autumn Mixer" />
+          </div>
+
+          <div>
+            <label for="platform">Platform</label>
+            <select id="platform" name="Platform">
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Extra notes (optional)</label>
+          <textarea
+            id="notes"
+            name="Extra notes (optional)"
+            placeholder="Who was there, what IES wants viewers to take away, or anything to avoid"
+          ></textarea>
+          <div class="hint">Never guess names or invent facts — add context here if the footage alone won't show it.</div>
+        </div>
+
+        <button id="submitBtn" class="btn" type="submit">Generate Content Plan</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="pipeline-section">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h1>What The Plan Covers</h1>
+      <div class="pills">
+        <span class="pill accent">Gemini Video Analysis</span>
+        <span class="pill accent">Gemini Photo Analysis</span>
+        <span class="pill accent">3 Content Angles</span>
+        <span class="pill">Hook Alternatives</span>
+        <span class="pill">Timestamped Story Beats</span>
+        <span class="pill">Footage Map</span>
+        <span class="pill">Missing Shot Gaps</span>
+        <span class="pill">Caption &amp; Hashtags</span>
+        <span class="pill">Pre-Edit Checklist</span>
+        <span class="pill">Human Sign-Off</span>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="handoff-section">
+      <div class="eyebrow">INTERN HANDOFF</div>
+      <h1>Before You Post</h1>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>1. Keep Uploads Manageable</h3>
+          <p>Stick to up to 10 files and keep videos short. Video analysis can take 1–2 minutes while clips are processed.</p>
+        </div>
+        <div class="rule-card">
+          <h3>2. You Pick the Angle</h3>
+          <p>The report gives starting concepts and timestamps—choose the best angle, trim clips yourself, and verify details.</p>
+        </div>
+        <div class="rule-card">
+          <h3>3. Check Consent &amp; Tone</h3>
+          <p>Double-check that everyone shown is comfortable appearing and nothing sensitive or off-limits is in the frame.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Paste your active n8n Production Webhook URL here:
+    const WEBHOOK_URL = "YOUR_N8N_PRODUCTION_WEBHOOK_URL";
+
+    const form = document.getElementById("uploadForm");
+    const fileInput = document.getElementById("files");
+    const fileListEl = document.getElementById("fileList");
+    const dropzone = document.getElementById("dropzone");
+    const statusBox = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function renderFiles(files) {
+      fileListEl.innerHTML = "";
+      Array.from(files || []).forEach((f) => {
+        const mb = (f.size / (1024 * 1024)).toFixed(1);
+        const chip = document.createElement("span");
+        chip.className = "file-chip";
+        chip.textContent = `${f.name} (${mb} MB)`;
+        fileListEl.appendChild(chip);
+      });
+    }
+
+    fileInput.addEventListener("change", () => renderFiles(fileInput.files));
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        renderFiles(fileInput.files);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!WEBHOOK_URL || WEBHOOK_URL === "YOUR_N8N_PRODUCTION_WEBHOOK_URL") {
+        statusBox.className = "status err";
+        statusBox.textContent = "Webhook URL is not configured yet in index.html.";
+        return;
+      }
+
+      const files = fileInput.files;
+      if (!files || files.length === 0) {
+        statusBox.className = "status err";
+        statusBox.textContent = "Please attach at least one photo or video.";
+        return;
+      }
+
+      statusBox.className = "status loading";
+      statusBox.textContent = "Uploading and analysing media... Videos can take 1–2 minutes. Keep this tab open.";
+      submitBtn.disabled = true;
+
+      try {
+        const formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+          formData.append("file_" + i, files[i]);
+        }
+        formData.append("Event name (optional)", document.getElementById("eventName").value);
+        formData.append("Platform", document.getElementById("platform").value);
+        formData.append("Extra notes (optional)", document.getElementById("notes").value);
+
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          body: formData
+        });
+
+        if (!res.ok) {
+          throw new Error("Server returned status " + res.status);
+        }
+
+        const blob = await res.blob();
+        const rawEvent = (document.getElementById("eventName").value || "event")
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "event";
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ies-content-plan-${rawEvent}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        statusBox.className = "status ok";
+        statusBox.textContent = "Done! Your content plan has downloaded. Open the HTML file in your browser to review and check off items.";
+      } catch (err) {
+        statusBox.className = "status err";
+        statusBox.textContent = "Could not generate plan: " + err.message + ". Try fewer/smaller files or check that the n8n workflow is active.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
