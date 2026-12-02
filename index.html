@@ -363,7 +363,7 @@
     </section>
 
     <section id="upload-section">
-      <form id="uploadForm" class="panel">
+      <form id="uploadForm" class="panel" autocomplete="off">
         <div class="field" style="margin-top: 0;">
           <label for="files">Upload photos and videos *</label>
           <div id="dropzone" class="dropzone">
@@ -384,7 +384,7 @@
         <div class="field grid-2">
           <div>
             <label for="eventName">Event name (optional)</label>
-            <input id="eventName" name="Event name (optional)" type="text" placeholder="e.g. Autumn Mixer" />
+            <input id="eventName" name="Event name (optional)" type="text" autocomplete="off" placeholder="e.g. Autumn Mixer" />
           </div>
 
           <div>
@@ -402,6 +402,7 @@
           <textarea
             id="notes"
             name="Extra notes (optional)"
+            autocomplete="off"
             placeholder="Who was there, key takeaways, or things to avoid"
           ></textarea>
           <div class="hint">Include context or restrictions that aren't obvious from the media alone.</div>
@@ -425,7 +426,7 @@
         <span class="pill">Story Beats</span>
         <span class="pill">Footage Map</span>
         <span class="pill">Shot Gaps</span>
-        <span class="pill">Caption &amp; Hashtags</span>
+        <span class="pill">Caption & Hashtags</span>
         <span class="pill">Pre-Edit Checklist</span>
         <span class="pill">Sign-Off List</span>
       </div>
@@ -433,8 +434,7 @@
   </main>
 
   <script>
-    // Replace YOUR_N8N_PRODUCTION_WEBHOOK_URL with your real n8n Production Webhook URL:
-    const WEBHOOK_URL = "YOUR_N8N_PRODUCTION_WEBHOOK_URL";
+    const WEBHOOK_URL = "http://localhost:5678/webhook/ies-content-assistant";
 
     const form = document.getElementById("uploadForm");
     const fileInput = document.getElementById("files");
@@ -449,7 +449,7 @@
         const mb = (f.size / (1024 * 1024)).toFixed(1);
         const chip = document.createElement("span");
         chip.className = "file-chip";
-        chip.textContent = ${f.name} (${mb} MB);
+        chip.textContent = `${f.name} (${mb} MB)`;
         fileListEl.appendChild(chip);
       });
     }
@@ -525,7 +525,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = ies-content-plan-${rawEvent}.html;
+        a.download = `ies-content-plan-${rawEvent}.html`;
         document.body.appendChild(a);
         a.click();
         a.remove();
